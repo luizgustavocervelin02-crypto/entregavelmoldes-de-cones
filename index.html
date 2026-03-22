@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área de Membros - Exclusiva e Elegante</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Pop-up Captura de Nome -->
+    <div id="nameModal" class="modal-overlay active">
+        <div class="modal-content name-capture">
+            <div class="modal-icon">✨</div>
+            <h2>Bem-vinda ao seu espaço!</h2>
+            <p>Para deixar sua experiência e seu certificado ainda mais especiais, como gostaria de ser chamada?</p>
+            <form id="nameForm">
+                <input type="text" id="userNameInput" placeholder="Digite seu nome completo" required>
+                <button type="submit" class="btn-primary">Salvar e começar 💖</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Feedback Motivacional (Toast) -->
+    <div id="toast" class="toast">Você está indo muito bem! 💖</div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="ph ph-sparkle logo-icon"></i>
+                <span>EllaAura</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="modules">
+                    <i class="ph ph-book-open-text"></i>
+                    <span>Meus Cursos</span>
+                </button>
+                <button class="nav-item bonus" data-tab="bonus">
+                    <i class="ph ph-gift"></i>
+                    <span>Bônus Especial</span>
+                </button>
+                <button class="nav-item certificate-nav" data-tab="certificate">
+                    <i class="ph ph-certificate"></i>
+                    <span>Certificado</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">
+                        <i class="ph ph-user"></i>
+                    </div>
+                    <div class="details">
+                        <span class="name" id="userNameDisplay">Aluna</span>
+                        <span class="status">Premium</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <header class="page-header">
+                    <div>
+                        <h1 class="welcome-text">Bem-vinda de volta, <span id="welcomeName" class="highlight">Linda</span> ✨</h1>
+                        <p class="subtitle">Pronta para continuar sua jornada de transformação?</p>
+                    </div>
+                </header>
+
+                <div class="dashboard-grid">
+                    <!-- Progress Card -->
+                    <div class="card progress-card">
+                        <div class="card-header">
+                            <h3>Seu Progresso</h3>
+                            <span class="progress-percent" id="globalProgressText">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="globalProgressBar" style="width: 0%;"></div>
+                        </div>
+                        <p class="progress-msg" id="progressMessage">Vamos começar? Assista sua primeira aula.</p>
+                    </div>
+
+                    <!-- Continue Watching Card -->
+                    <div class="card continue-card" id="continueCard">
+                        <div class="card-header">
+                            <h3>Continuar Assistindo</h3>
+                        </div>
+                        <div class="continue-content">
+                            <div class="video-thumbnail">
+                                <i class="ph ph-play-circle"></i>
+                            </div>
+                            <div class="video-info">
+                                <span class="module-tag">Módulo 1</span>
+                                <h4>Aula 1: Seja muito bem-vinda</h4>
+                                <button class="btn-secondary" onclick="openVideo(1, 1)">Continuar <i class="ph ph-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="section-title">Acesso Rápido</h3>
+                <div class="quick-access-grid" id="quickModulesGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Modules Tab -->
+            <section id="modules" class="tab-content">
+                <header class="page-header">
+                    <div>
+                        <h1>Trilha de Conhecimento 📚</h1>
+                        <p class="subtitle">Siga as aulas no seu ritmo.</p>
+                    </div>
+                </header>
+                
+                <div class="modules-container" id="modulesList">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Bonus Tab -->
+            <section id="bonus" class="tab-content">
+                <header class="page-header bonus-header">
+                    <div>
+                        <h1>Conteúdos Exclusivos 🎁</h1>
+                        <p class="subtitle">Separamos esses mimos especialmente para você!</p>
+                    </div>
+                </header>
+
+                <div class="bonus-grid">
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="ph ph-download-simple"></i></div>
+                        <h3>E-book: Hábitos de Sucesso</h3>
+                        <p>Material complementar em PDF para você baixar e ler onde quiser.</p>
+                        <button class="btn-primary">Baixar Material</button>
+                    </div>
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="ph ph-video-camera"></i></div>
+                        <h3>Masterclass Secreta</h3>
+                        <p>Uma aula bônus com técnicas avançadas desbloqueada para você.</p>
+                        <button class="btn-primary" onclick="openVideo('bonus', 1)">Assistir Agora</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certificate Tab -->
+            <section id="certificate" class="tab-content">
+                <header class="page-header center">
+                    <div>
+                        <h1>Sua Conquista 🏆</h1>
+                        <p class="subtitle">Chegou o momento de celebrar a sua jornada!</p>
+                    </div>
+                </header>
+
+                <div class="certificate-container">
+                    <div class="cert-status" id="certStatus">
+                        <i class="ph ph-lock-key"></i>
+                        <h3>Continue avançando!</h3>
+                        <p>Complete 100% das aulas para desbloquear o seu certificado exclusivo.</p>
+                        <div class="progress-bar-bg small">
+                            <div class="progress-bar-fill" id="certProgressBar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="cert-unlocked" id="certUnlocked" style="display: none;">
+                        <div class="confetti-icon">🎉</div>
+                        <h3>Parabéns! Você concluiu!</h3>
+                        <p>O seu certificado está pronto para ser emitido.</p>
+                        
+                        <div class="certificate-preview" id="certificatePreview">
+                            <div class="cert-inner">
+                                <h5>Certificado de Conclusão</h5>
+                                <h2>EllaAura Academy</h2>
+                                <p>Certificamos que</p>
+                                <h1 class="cert-name" id="certNamePreview">Nome da Aluna</h1>
+                                <p>concluiu com sucesso o curso completo da nossa formação, com carga horária de 20 horas.</p>
+                                <div class="cert-footer">
+                                    <div class="date"><span id="certDate">00/00/0000</span></div>
+                                    <div class="signature">
+                                        <div class="sign-line">EllaAura Team</div>
+                                        <span>Diretoria Financeira e Criativa</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary large" id="downloadCertBtn">
+                            <i class="ph ph-download-simple"></i> Fazer download em PDF
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div id="videoModal" class="modal-overlay">
+        <div class="modal-content video-player-container">
+            <button class="close-modal" aria-label="Fechar"><i class="ph ph-x"></i></button>
+            
+            <div class="video-wrapper">
+                <iframe id="youtubePlayer" width="100%" height="100%" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 16px; display: none;"></iframe>
+                <!-- Mock Video Player -->
+                <div class="mock-player">
+                    <i class="ph ph-play-circle" id="playMockVideo"></i>
+                    <p class="mock-video-text">Videoaula Bônus</p>
+                </div>
+            </div>
+            
+            <div class="video-details">
+                <h2 id="videoTitle">Título da Aula</h2>
+                <div class="video-actions">
+                    <button class="btn-secondary outline" id="btnPrevVideo"><i class="ph ph-caret-left"></i> Anterior</button>
+                    <button class="btn-primary" id="btnMarkDone">
+                        <i class="ph ph-check-circle"></i> <span id="markDoneText">Marcar como concluído</span>
+                    </button>
+                    <button class="btn-secondary outline" id="btnNextVideo">Próxima <i class="ph ph-caret-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
