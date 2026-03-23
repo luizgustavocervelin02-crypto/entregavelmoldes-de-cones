@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Área de Membros - Exclusiva e Elegante</title>
-    
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+
     <!-- Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    
+
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
     <!-- Pop-up Captura de Nome -->
@@ -40,7 +44,7 @@
                 <i class="ph ph-sparkle logo-icon"></i>
                 <span>EllaAura</span>
             </div>
-            
+
             <nav class="nav-menu">
                 <button class="nav-item active" data-tab="dashboard">
                     <i class="ph ph-squares-four"></i>
@@ -49,6 +53,10 @@
                 <button class="nav-item" data-tab="modules">
                     <i class="ph ph-book-open-text"></i>
                     <span>Meus Cursos</span>
+                </button>
+                <button class="nav-item" data-tab="molds">
+                    <i class="ph ph-shapes"></i>
+                    <span>Moldes de Cones</span>
                 </button>
                 <button class="nav-item bonus" data-tab="bonus">
                     <i class="ph ph-gift"></i>
@@ -59,7 +67,7 @@
                     <span>Certificado</span>
                 </button>
             </nav>
-            
+
             <div class="sidebar-footer">
                 <div class="user-info">
                     <div class="avatar">
@@ -75,12 +83,13 @@
 
         <!-- Main Content -->
         <main class="main-content">
-            
+
             <!-- Dashboard Tab -->
             <section id="dashboard" class="tab-content active">
                 <header class="page-header">
                     <div>
-                        <h1 class="welcome-text">Bem-vinda de volta, <span id="welcomeName" class="highlight">Linda</span> ✨</h1>
+                        <h1 class="welcome-text">Bem-vinda de volta, <span id="welcomeName"
+                                class="highlight">Linda</span> ✨</h1>
                         <p class="subtitle">Pronta para continuar sua jornada de transformação?</p>
                     </div>
                 </header>
@@ -110,12 +119,13 @@
                             <div class="video-info">
                                 <span class="module-tag">Módulo 1</span>
                                 <h4>Aula 1: Seja muito bem-vinda</h4>
-                                <button class="btn-secondary" onclick="openVideo(1, 1)">Continuar <i class="ph ph-arrow-right"></i></button>
+                                <button class="btn-secondary" onclick="openVideo(1, 1)">Continuar <i
+                                        class="ph ph-arrow-right"></i></button>
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
                 <h3 class="section-title">Acesso Rápido</h3>
                 <div class="quick-access-grid" id="quickModulesGrid">
                     <!-- Populated by JS -->
@@ -130,9 +140,49 @@
                         <p class="subtitle">Siga as aulas no seu ritmo.</p>
                     </div>
                 </header>
-                
+
                 <div class="modules-container" id="modulesList">
                     <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Molds Tab -->
+            <section id="molds" class="tab-content">
+                <header class="page-header">
+                    <div>
+                        <h1>Moldes de Cones Prontos ✨</h1>
+                        <p class="subtitle">Acesse os moldes exclusivos para imprimir e montar seus cones.</p>
+                    </div>
+                </header>
+
+                <div class="molds-container">
+                    <div class="molds-card primary">
+                        <div class="molds-info">
+                            <div class="molds-icon"><i class="ph ph-file-pdf"></i></div>
+                            <div>
+                                <h3>Kit de Moldes Profissionais - Vol 1</h3>
+                                <p>Coleção completa de moldes em alta resolução prontos para impressão.</p>
+                            </div>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1SwfB2dut9hhW4bHo248GSRkW-1BVSnx0/view?usp=sharing"
+                            target="_blank" class="btn-primary mold-btn">
+                            <i class="ph ph-download-simple"></i> Acessar Moldes (Volume 1)
+                        </a>
+                    </div>
+
+                    <div class="molds-card primary">
+                        <div class="molds-info">
+                            <div class="molds-icon"><i class="ph ph-file-pdf"></i></div>
+                            <div>
+                                <h3>Kit de Moldes Profissionais - Vol 2</h3>
+                                <p>Novos formatos e variações exclusivas para ampliar seu catálogo.</p>
+                            </div>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1UvDoC8txk059vdCoev1ZQMoBUTJLatd7/view?usp=sharing"
+                            target="_blank" class="btn-primary mold-btn">
+                            <i class="ph ph-download-simple"></i> Acessar Moldes (Volume 2)
+                        </a>
+                    </div>
                 </div>
             </section>
 
@@ -147,16 +197,32 @@
 
                 <div class="bonus-grid">
                     <div class="bonus-card">
-                        <div class="bonus-icon"><i class="ph ph-download-simple"></i></div>
-                        <h3>E-book: Hábitos de Sucesso</h3>
-                        <p>Material complementar em PDF para você baixar e ler onde quiser.</p>
-                        <button class="btn-primary">Baixar Material</button>
+                        <div class="bonus-icon"><i class="ph ph-pencil-circle"></i></div>
+                        <h3>Acesso Editável no Canva + 200 Modelos Cones de Coração</h3>
+                        <p>Personalize seus próprios cones com mais de 200 variações exclusivas.</p>
+                        <a href="https://drive.google.com/file/d/1dXN2AHoC27pDc0z2LsaqtqiInuplp7EH/view?usp=sharing"
+                            target="_blank" class="btn-primary">Acessar no Canva</a>
                     </div>
                     <div class="bonus-card">
-                        <div class="bonus-icon"><i class="ph ph-video-camera"></i></div>
-                        <h3>Masterclass Secreta</h3>
-                        <p>Uma aula bônus com técnicas avançadas desbloqueada para você.</p>
-                        <button class="btn-primary" onclick="openVideo('bonus', 1)">Assistir Agora</button>
+                        <div class="bonus-icon"><i class="ph ph-package"></i></div>
+                        <h3>Caixas Quadradas</h3>
+                        <p>Moldes extras para caixas quadradas complementares.</p>
+                        <a href="https://drive.google.com/file/d/13Pln22WV5rd1fVv5BhxcD_iqW7PqjCtM/view?usp=sharing"
+                            target="_blank" class="btn-primary">Baixar Arquivo</a>
+                    </div>
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="ph ph-heart"></i></div>
+                        <h3>Caixa 8 Razões para Dizer Sim</h3>
+                        <p>Um modelo romântico e especial para ocasiões únicas.</p>
+                        <a href="https://drive.google.com/file/d/1TnGnlEho-pEeO51Ej12hqPFR4gWWze3E/view?usp=sharing"
+                            target="_blank" class="btn-primary">Baixar Arquivo</a>
+                    </div>
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="ph ph-monitor"></i></div>
+                        <h3>Desenho em Branco, Editável no Canva</h3>
+                        <p>A base perfeita para você criar suas artes do zero no Canva.</p>
+                        <a href="https://drive.google.com/file/d/1_bF7x57KxkUW6IHHaxVXo0ylC8PE_Zd8/view?usp=sharing"
+                            target="_blank" class="btn-primary">Acessar no Canva</a>
                     </div>
                 </div>
             </section>
@@ -184,14 +250,15 @@
                         <div class="confetti-icon">🎉</div>
                         <h3>Parabéns! Você concluiu!</h3>
                         <p>O seu certificado está pronto para ser emitido.</p>
-                        
+
                         <div class="certificate-preview" id="certificatePreview">
                             <div class="cert-inner">
                                 <h5>Certificado de Conclusão</h5>
                                 <h2>EllaAura Academy</h2>
                                 <p>Certificamos que</p>
                                 <h1 class="cert-name" id="certNamePreview">Nome da Aluna</h1>
-                                <p>concluiu com sucesso o curso completo da nossa formação, com carga horária de 20 horas.</p>
+                                <p>concluiu com sucesso o curso completo da nossa formação, com carga horária de 20
+                                    horas.</p>
                                 <div class="cert-footer">
                                     <div class="date"><span id="certDate">00/00/0000</span></div>
                                     <div class="signature">
@@ -216,24 +283,29 @@
     <div id="videoModal" class="modal-overlay">
         <div class="modal-content video-player-container">
             <button class="close-modal" aria-label="Fechar"><i class="ph ph-x"></i></button>
-            
+
             <div class="video-wrapper">
-                <iframe id="youtubePlayer" width="100%" height="100%" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 16px; display: none;"></iframe>
+                <iframe id="youtubePlayer" width="100%" height="100%" src="" title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen style="border-radius: 16px; display: none;"></iframe>
                 <!-- Mock Video Player -->
                 <div class="mock-player">
                     <i class="ph ph-play-circle" id="playMockVideo"></i>
                     <p class="mock-video-text">Videoaula Bônus</p>
                 </div>
             </div>
-            
+
             <div class="video-details">
                 <h2 id="videoTitle">Título da Aula</h2>
                 <div class="video-actions">
-                    <button class="btn-secondary outline" id="btnPrevVideo"><i class="ph ph-caret-left"></i> Anterior</button>
+                    <button class="btn-secondary outline" id="btnPrevVideo"><i class="ph ph-caret-left"></i>
+                        Anterior</button>
                     <button class="btn-primary" id="btnMarkDone">
                         <i class="ph ph-check-circle"></i> <span id="markDoneText">Marcar como concluído</span>
                     </button>
-                    <button class="btn-secondary outline" id="btnNextVideo">Próxima <i class="ph ph-caret-right"></i></button>
+                    <button class="btn-secondary outline" id="btnNextVideo">Próxima <i
+                            class="ph ph-caret-right"></i></button>
                 </div>
             </div>
         </div>
@@ -242,4 +314,5 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>
